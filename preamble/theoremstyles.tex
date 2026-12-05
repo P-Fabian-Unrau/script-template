@@ -6,8 +6,9 @@
     linewidth=2pt,
     linecolor=red!50!black,
     frametitlefont=\color{red!50!black}\bfseries,
-    theoremseparator={},
-    theoremspace={\space\space}
+    theoremseparator={\space\space},
+    theoremspace={\space\space},
+    nobreak=true
 }
 
 \mdfdefinestyle{blackleftline}{
@@ -18,8 +19,9 @@
     linewidth=2pt,
     linecolor=black,
     frametitlefont=\color{black}\bfseries,
-    theoremseparator={},
-    theoremspace={\space\space}
+    theoremseparator={\space\space},
+    theoremspace={\space\space},
+    nobreak=true
 }
 
 \mdfdefinestyle{minimalistic}{
@@ -31,12 +33,36 @@
 }
 
 
-\mdtheorem[style=redleftline]{definition}{\definitionname}[chapter]
+\mdtheorem[style=redleftlineboxed]{definition}{\definitionname}[chapter]
 \mdtheorem[style=blackleftline]{lemma}[definition]{\lemmaname}
 \mdtheorem[style=blackleftline]{proposition}[definition]{\propositionname}
 \mdtheorem[style=blackleftline]{corollary}[definition]{\corollaryname}
 \mdtheorem[style=blackleftline]{theorem}[definition]{\theoremname}
 \mdtheorem[style=redleftline]{fact}[definition]{\factname}
+\mdtheorem[style=blackleftline]{note}[definition]{\notename}
 \mdtheorem[style=minimalistic]{example}[definition]{\examplename}
-\mdtheorem[style=minimalistic]{exercise}[definition]{\exercisename}
+\mdtheorem[style=minimalistic]{exercise}{\exercisename}[chapter]
 \mdtheorem[style=minimalistic]{proof}[definition]{\proofname}
+
+
+\mdfdefinestyle{redleftlineboxed}{
+    style=redleftline,
+    backgroundcolor=gray!5,
+    skipabove=0pt,
+    skipbelow=0pt
+}
+
+
+\tcolorboxenvironment{definition}{
+    enhanced,
+    colback=gray!5,
+    colframe=black!25,
+    boxrule=0.5pt,
+    arc=1mm,
+    left=4mm,
+    right=4mm,
+    top=2mm,
+    bottom=2mm,
+    before skip=12pt,
+    after skip=12pt
+}
